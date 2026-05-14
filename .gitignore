@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+.env.*.local
+*.db
+*.sqlite
+prisma/*.db
+prisma/migrations/dev.db*
+.vscode/
+.idea/
+.DS_Store
+coverage/
+*.log
+.cache/

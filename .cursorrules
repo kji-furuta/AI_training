@@ -1,0 +1,58 @@
+# Trial Code — Cursor 向けプロジェクトガイド
+
+## プロジェクト概要
+業務管理用 TODO システム。フロントエンド (React + Vite) と
+バックエンド (Express + Prisma + SQLite) のモノレポ構成。
+
+## 技術スタック
+- 言語: TypeScript (strict mode 必須)
+- Frontend: React 18, Vite, React Router v6, TanStack Query, TailwindCSS, axios
+- Backend: Node.js 20, Express 4, Prisma 5, Zod, jsonwebtoken, bcrypt
+- DB: SQLite (Prisma 経由)
+
+## レイヤ責務
+- frontend/src/pages         画面コンポーネント (ルート先)
+- frontend/src/components    再利用可能な UI
+- frontend/src/hooks         TanStack Query フックなど
+- frontend/src/api           HTTP クライアント (axios)
+- frontend/src/types         共通型
+- backend/src/routes         ルーティング
+- backend/src/controllers    HTTP 入出力変換
+- backend/src/services       ビジネスロジック
+- backend/src/repositories   Prisma を介した DB 操作
+- backend/src/schemas        Zod の入出力スキーマ
+- backend/src/middlewares    認証 / エラー処理
+
+## コーディング規約
+- 命名: PascalCase コンポーネント, camelCase 変数/関数, SCREAMING_SNAKE_CASE 定数
+- ファイル名: コンポーネント = PascalCase.tsx, それ以外 = kebab-case.ts
+- 既定で純粋関数。副作用は明示。
+- ミューテーション禁止 (常に新しいオブジェクトを返す)
+- ネスト深さは4階層まで。深くなる場合は早期 return で平坦化
+- 1関数 50行以内, 1ファイル 400行以内を目安
+- 公開関数には JSDoc を1行以上
+
+## エラーハンドリング
+- API レスポンスは {success, data, error} のエンベロープ
+- backend は中央集約のエラーハンドラに throw する
+- frontend は React Query の onError と境界 ErrorBoundary で扱う
+
+## 入力検証
+- 全 API 入力は Zod でパースしてからハンドラへ渡す
+- フロント側でも同等のクライアントバリデーションを行う
+
+## セキュリティ
+- 秘密情報は .env のみ。コードに埋め込まない
+- パスワードは bcrypt (saltRounds=10)
+- 認証: JWT を HTTP-only Cookie に格納。SameSite=Lax
+- 認可: タスクは必ず ownerId フィルタで保護
+
+## テスト
+- 単体: Vitest
+- 80%以上のカバレッジを目標 (任意)
+
+## 出力ルール (AIへの指示)
+- 私 (人間) のレビューを前提に、差分が読みやすい範囲で生成
+- 大きな変更は分割し、ステップごとに説明を添える
+- import パスは相対パス。tsconfig alias は使わない (初学者配慮)
+- コメントは必要最小限。「なぜ」を書き「何を」は書かない
